@@ -3,6 +3,11 @@ from fastapi.testclient import TestClient
 
 client = TestClient(app)
 
+def test_cities():
+    response = client.get("/cities")
+    assert response.status_code == 200
+    assert response.json() == ["Seville"]
+
 
 def test_root():
     response = client.get("/")
